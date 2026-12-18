@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bé Luyện Viết Chữ &amp; Ghép Âm Tiếng Việt</title>
+    <style>
+        :root {
+            --pink-hot: #ff4d8d;
+            --pink-vibrant: #ff75a8;
+            --pink-soft: #ffe6f0;
+            --pink-bg: #fff5f9;
+            --berry: #b5175d;
+            --cream: #fffdf7;
+            --yellow-pop: #ffd166;
+            --mint-pop: #06d6a0;
+            --text-dark: #3a1c2a;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+            background-color: var(--pink-bg);
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, #ff4d8d, #ff85b3, #ffa6c9);
+            color: #ffffff;
+            text-align: center;
+            padding: 26px 16px;
+            border-bottom: 5px solid var(--yellow-pop);
+            box-shadow: 0 6px 18px rgba(255, 77, 141, 0.25);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            letter-spacing: 0.5px;
+            text-shadow: 2px 2px 0 rgba(181, 23, 93, 0.35);
+        }
+
+        header p {
+            margin: 8px 0 0;
+            font-size: 1.05rem;
+        }
+
+        nav {
+            background-color: #ffffff;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            padding: 12px 16px;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            box-shadow: 0 3px 10px rgba(255, 77, 141, 0.12);
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--berry);
+            background-color: var(--pink-soft);
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-weight: bold;
+            font-size: 0.95rem;
+            border: 2px solid #ffc2d9;
+            transition: all 0.2s ease;
+        }
+
+        nav a:hover {
+            background-color: var(--pink-hot);
+            color: #ffffff;
+            border-color: var(--pink-hot);
+        }
+
+        main {
+            max-width: 980px;
+            margin: 24px auto;
+            padding: 0 16px 32px;
+        }
+
+        section {
+            background-color: #ffffff;
+            border-radius: 22px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 3px solid #ffd6e7;
+            box-shadow: 0 8px 20px rgba(255, 117, 168, 0.12);
+        }
+
+        h2 {
+            margin-top: 0;
+            color: var(--pink-hot);
+            font-size: 1.45rem;
+            border-left: 7px solid var(--pink-hot);
+            padding-left: 12px;
+        }
+
+        h3 {
+            color: var(--berry);
+            margin-bottom: 10px;
+        }
+
+        h4 {
+            color: var(--pink-hot);
+            margin: 10px 0 6px;
+        }
+
+        h5 {
+            color: var(--berry);
+            margin: 8px 0 4px;
+        }
+
+        h6 {
+            color: var(--text-dark);
+            margin: 6px 0 4px;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            align-items: center;
+        }
+
+        .hero-img-box {
+            text-align: center;
+            background-color: var(--pink-soft);
+            padding: 14px;
+            border-radius: 18px;
+            border: 2px dashed var(--pink-vibrant);
+        }
+
+        .hero-img-box img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 14px;
+        }
+
+        .alphabet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .letter-card {
+            background: linear-gradient(180deg, #fff0f6, #ffd6e7);
+            border: 2.5px solid #ff85b3;
+            border-radius: 16px;
+            padding: 10px 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+        .letter-card:hover {
+            background: linear-gradient(180deg, #ff75a8, #ff4d8d);
+            color: #ffffff;
+            transform: translateY(-3px);
+        }
+
+        .letter-card:hover .letter-sub {
+            color: #fff5f9;
+        }
+
+        .letter-big {
+            font-size: 1.45rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .letter-sub {
+            font-size: 0.78rem;
+            color: var(--berry);
+            display: block;
+        }
+
+        .tracing-wrap {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 18px;
+            align-items: start;
+            margin-top: 16px;
+        }
+
+        .canvas-box {
+            background-color: var(--pink-bg);
+            border: 2.5px solid #ff85b3;
+            border-radius: 18px;
+            padding: 14px;
+            text-align: center;
+        }
+
+        canvas#traceCanvas {
+            width: 100%;
+            max-width: 320px;
+            height: 230px;
+            background-color: #ffffff;
+            border: 2.5px dashed var(--pink-hot);
+            border-radius: 14px;
+            touch-action: none;
+            cursor: crosshair;
+            display: block;
+            margin: 0 auto 10px;
+        }
+
+        .canvas-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .right-badge {
+            display: none;
+            margin-top: 12px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background-color: #dcfce7;
+            color: #0b875b;
+            border: 2px solid #16a34a;
+            font-weight: bold;
+            font-size: 0.98rem;
+            animation: popBadge 0.3s ease;
+        }
+
+        .right-badge.show {
+            display: inline-block;
+        }
+
+        @keyframes popBadge {
+            0% { transform: scale(0.8); opacity: 0.2; }
+            70% { transform: scale(1.08); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .stroke-guide {
+            background-color: var(--cream);
+            border: 2px solid var(--yellow-pop);
+            border-radius: 16px;
+            padding: 16px;
+        }
+
+        .builder-box {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-top: 12px;
+        }
+
+        .builder-panel {
+            background-color: var(--pink-bg);
+            border: 2px solid #ffc2d9;
+            border-radius: 16px;
+            padding: 14px;
+        }
+
+        .chip-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .chip-btn {
+            background-color: #ffffff;
+            color: var(--berry);
+            border: 2px solid #ff85b3;
+            border-radius: 12px;
+            padding: 6px 12px;
+            font-weight: bold;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .chip-btn:hover {
+            background-color: var(--pink-soft);
+        }
+
+        .chip-btn.active {
+            background-color: var(--pink-hot);
+            color: #ffffff;
+            border-color: var(--pink-hot);
+        }
+
+        .result-stage {
+            margin-top: 18px;
+            background: linear-gradient(135deg, #fff0f6, #ffe3ee);
+            border: 3px solid var(--pink-vibrant);
+            border-radius: 20px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .syllable-preview {
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: var(--pink-hot);
+            margin: 6px 0;
+        }
+
+        .btn-pink {
+            background-color: var(--pink-hot);
+            color: #ffffff;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.98rem;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(255, 77, 141, 0.25);
+        }
+
+        .btn-pink:hover {
+            background-color: var(--berry);
+        }
+
+        .btn-mint {
+            background-color: var(--mint-pop);
+            color: #093b2e;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn-mint:hover {
+            filter: brightness(0.95);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        th, td {
+            border: 1.5px solid #ffc2d9;
+            padding: 10px;
+            text-align: left;
+        }
+
+        th {
+            background-color: var(--pink-hot);
+            color: #ffffff;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: var(--pink-bg);
+        }
+
+        .game-box {
+            background-color: var(--cream);
+            border: 2.5px dashed var(--pink-hot);
+            border-radius: 18px;
+            padding: 18px;
+            text-align: center;
+        }
+
+        .game-choices {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .choice-card {
+            background-color: #ffffff;
+            border: 2.5px solid #ff85b3;
+            border-radius: 16px;
+            padding: 12px 18px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--berry);
+            cursor: pointer;
+        }
+
+        .choice-card:hover {
+            background-color: var(--pink-soft);
+        }
+
+        .score-badge {
+            display: inline-block;
+            background-color: var(--yellow-pop);
+            color: #3a1c2a;
+            font-weight: bold;
+            padding: 5px 14px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+        }
+
+        fieldset {
+            border: 2px solid #ff85b3;
+            border-radius: 16px;
+            padding: 16px;
+            background-color: var(--pink-bg);
+        }
+
+        legend {
+            font-weight: bold;
+            color: var(--pink-hot);
+            padding: 0 10px;
+        }
+
+        input[type="text"], input[type="email"], select {
+            width: 100%;
+            max-width: 440px;
+            padding: 9px 12px;
+            margin: 6px 0 14px;
+            border: 2px solid #ffc2d9;
+            border-radius: 10px;
+            font-size: 0.95rem;
+        }
+
+        iframe {
+            width: 100%;
+            height: 300px;
+            border: 3px solid #ffc2d9;
+            border-radius: 16px;
+        }
+
+        footer {
+            background-color: var(--berry);
+            color: #ffffff;
+            text-align: center;
+            padding: 18px 12px;
+        }
+
+        footer a {
+            color: var(--yellow-pop);
+        }
+    </style>
+</head>
+<body>
+
+    <header id="top">
+        <h1>BÉ LUYỆN VIẾT CHỮ &amp; GHÉP ÂM TIẾNG VIỆT</h1>
+        <p><em>Trang web luyện viết chữ tay, ghép phụ âm - vần - thanh điệu dành cho học sinh lớp 1</em></p>
+    </header>
+
+    <nav>
+        <a href="#mo-dau">Mở đầu</a>
+        <a href="#luyen-viet">Luyện viết chữ</a>
+        <a href="#ghep-chu">Ghép phụ âm &amp; Thanh điệu</a>
+        <a href="#tro-choi">Trò chơi chữ &amp; dấu</a>
+        <a href="#dang-ky">Video &amp; Đăng ký</a>
+    </nav>
+
+    <main>
+        <!-- PHẦN MỞ ĐẦU -->
+        <section id="mo-dau">
+            <h2>1. Mở đầu: Giới thiệu trang web luyện viết chữ</h2>
+            <div class="hero-grid">
+                <div>
+                    <p>
+                        Chào mừng các em đến với trang web <strong>Luyện viết chữ &amp; ghép âm Tiếng Việt</strong>.<br>
+                        Khi nhấn vào từng chữ cái hoặc tiếng đã ghép, trang web sẽ hiện <em>chữ mẫu</em> và
+                        <em>hướng dẫn nét viết</em> để các em viết tay theo ngay trên màn hình.
+                    </p>
+                    <hr style="border: 1px dashed #ffc2d9; margin: 14px 0;">
+                    <h3>Trình tự luyện viết chữ </h3>
+                    <ul>
+                        <li>Nhấn vào một chữ cái trong bảng 29 chữ cái Tiếng Việt.</li>
+                        <li>Quan sát hướng dẫn nét viết và chữ mẫu mờ trên khung vẽ.</li>
+                        <li>Dùng chuột hoặc ngón tay viết theo nét mẫu, sau đó chọn phụ âm và thanh điệu.</li>
+                    </ul>
+                    <h4>Các bước ghép chữ &amp; dấu thanh </h4>
+                    <ol>
+                        <li>Chọn nguyên âm hoặc vần phù hợp (chú ý các âm có mũ/móc: <strong>â, ă, ê, ô, ơ, ư</strong>).</li>
+                        <li>Chọn thanh điệu (<em>ngang, sắc, huyền, hỏi, ngã, nặng</em>).</li>
+                        <li>Nhấn đưa chữ vừa ghép lên bảng tập viết để luyện viết tay.</li>
+                    </ol>
+                    <h5>Lưu ý khi sử dụng trang web</h5>
+                    <h6>Trang web tập trung vào mặt chữ, dấu thanh và nét viết tay, không phụ thuộc vào đọc máy.</h6>
+                </div>
+
+                <div class="hero-img-box">
+                    <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='360' height='210' viewBox='0 0 360 210'><rect width='360' height='210' rx='18' fill='%23ffe6f0'/><circle cx='65' cy='50' r='24' fill='%23ff75a8' opacity='0.35'/><circle cx='300' cy='165' r='32' fill='%23ffd166' opacity='0.5'/><text x='180' y='78' text-anchor='middle' font-family='Arial' font-size='26' font-weight='bold' fill='%23b5175d'>A  Ă  Â  B  C  Đ</text><text x='180' y='115' text-anchor='middle' font-family='Arial' font-size='21' font-weight='bold' fill='%23ff4d8d'>bà • bé • bí • bọ • bủ</text><rect x='60' y='140' width='240' height='38' rx='19' fill='%23ff4d8d'/><text x='180' y='165' text-anchor='middle' font-family='Arial' font-size='14' font-weight='bold' fill='%23ffffff'>Nhấn chữ - Xem nét - Tập viết tay</text></svg>"
+                         alt="Hình ảnh minh họa bảng chữ cái và luyện viết chữ Tiếng Việt">
+                    <p style="margin: 8px 0 0; font-size: 0.9rem; color: #b5175d;"><strong>Chú thích hình ảnh:</strong> Bé tập viết chữ &amp; nhận diện dấu thanh</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- THÂN BÀI 1: NHẤN CHỌN ĐỂ HIỆN CÁCH VIẾT & TẬP VIẾT TAY -->
+        <section id="luyen-viet">
+            <h2>2. Thân bài: Nhấn vào chữ để xem cách viết &amp; viết tay theo</h2>
+            <p>Nhấn vào bất kỳ chữ cái nào trong <strong>bảng 29 chữ cái Tiếng Việt</strong> dưới đây để hiện hướng dẫn cách viết và chữ mẫu trên khung tập viết:</p>
+
+            <div class="alphabet-grid" id="alphabetGrid"></div>
+
+            <div class="tracing-wrap">
+                <div class="canvas-box">
+                    <div id="traceTargetLabel" style="font-weight: bold; color: #b5175d; margin-bottom: 8px;">
+                        Đang luyện viết: A a
+                    </div>
+                    <canvas id="traceCanvas" width="320" height="230"></canvas>
+                    <div class="canvas-actions">
+                        <button type="button" class="btn-pink" id="btnCheckWrite">Kiểm tra chữ viết</button>
+                        <button type="button" class="btn-mint" id="btnClearCanvas">Xóa nét viết</button>
+                        <button type="button" class="btn-mint" id="btnToggleGuide">Hiện/Ẩn chữ mẫu</button>
+                    </div>
+                    <div>
+                        <span class="right-badge" id="writeResultBadge">✓ Đúng rồi! Bé viết chữ rất tốt!</span>
+                    </div>
+                </div>
+
+                <div class="stroke-guide">
+                    <h3>Hướng dẫn nét viết chi tiết</h3>
+                    <p id="strokeGuideText">
+                        Chữ <strong>A a</strong>: viết nét xiên trái, nét xiên phải, nét ngang giữa (với A hoa); nét cong kín và nét móc phải (với a thường).
+                    </p>
+                    <p style="font-size: 0.9rem; color: #b5175d; margin-bottom: 0;">
+                        <strong>Chú thích:</strong> Viết lên khung rồi bấm <strong>Kiểm tra chữ viết</strong> để nhận thông báo đúng nhé.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- THÂN BÀI 2: CHỌN PHỤ ÂM, VẦN & THANH ĐIỆU -->
+        <section id="ghep-chu">
+            <h2>3. Chọn phụ âm, vần &amp; thanh điệu để tạo chữ viết</h2>
+            <p>Chọn <strong>Phụ âm đầu</strong>, <strong>Vần</strong> và <strong>Thanh điệu</strong> để tạo mặt chữ đúng và đưa lên bảng viết tay:</p>
+
+            <div class="builder-box">
+                <div class="builder-panel">
+                    <h3>Chọn phụ âm đầu</h3>
+                    <div class="chip-group" id="onsetGroup"></div>
+                </div>
+
+                <div class="builder-panel">
+                    <h3>Chọn vần / nguyên âm</h3>
+                    <div class="chip-group" id="rimeGroup"></div>
+                </div>
+
+                <div class="builder-panel">
+                    <h3>Chọn thanh điệu</h3>
+                    <div class="chip-group" id="toneGroup"></div>
+                </div>
+            </div>
+
+            <div class="result-stage">
+                <div id="formulaDisplay" style="color: #b5175d; font-weight: bold;">Công thức: "b" + "an" + thanh sắc</div>
+                <div class="syllable-preview" id="syllableDisplay">bán</div>
+                <button type="button" class="btn-pink" onclick="guiChuLenBangViet()">Đưa chữ này lên bảng viết tay</button>
+                <button type="button" class="btn-mint" onclick="randomGhepAm()">Ghép ngẫu nhiên</button>
+            </div>
+
+            <h3>Bảng quy tắc thanh điệu &amp; vị trí viết dấu </h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Thanh điệu</th>
+                        <th>Ký hiệu dấu</th>
+                        <th>Ví dụ chữ ghép</th>
+                        <th>Hướng dẫn viết dấu trên chữ</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Thanh ngang</strong></td>
+                        <td><em>(không dấu)</em></td>
+                        <td><strong>ba</strong></td>
+                        <td>Không thêm dấu thanh; viết đều nét.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Thanh sắc</strong></td>
+                        <td><strong>´</strong></td>
+                        <td><strong>bá</strong></td>
+                        <td>Viết nét xiên từ dưới lên trên bên phải trên nguyên âm chính.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Thanh huyền</strong></td>
+                        <td><strong>`</strong></td>
+                        <td><strong>bà</strong></td>
+                        <td>Viết nét xiên từ trên xuống dưới bên phải trên nguyên âm chính.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Thanh hỏi</strong></td>
+                        <td><strong>̉</strong></td>
+                        <td><strong>bả</strong></td>
+                        <td>Viết nét móc cong nhỏ giống dấu hỏi trên nguyên âm chính.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Thanh ngã</strong></td>
+                        <td><strong>˜</strong></td>
+                        <td><strong>bã</strong></td>
+                        <td>Viết nét uốn lượn hai đầu trên nguyên âm chính.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Thanh nặng</strong></td>
+                        <td><strong>.</strong></td>
+                        <td><strong>bạ</strong></td>
+                        <td>Viết dấu chấm tròn nhỏ ngay dưới nguyên âm chính.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- THÂN BÀI 3: TRÒ CHƠI NHẬN DIỆN MẶT CHỮ & DẤU THANH -->
+        <section id="tro-choi">
+            <h2>4. Trò chơi nhận biết mặt chữ &amp; dấu thanh</h2>
+            <div class="game-box">
+                <div class="score-badge" id="scoreDisplay">Điểm của bé: 0 sao</div>
+                <p id="gamePrompt" style="font-size: 1.15rem; font-weight: bold; color: #b5175d;"></p>
+                <button type="button" class="btn-mint" onclick="taoCauHoiMoi()">Câu hỏi khác</button>
+                <div class="game-choices" id="gameChoices"></div>
+                <p id="gameFeedback" style="font-weight: bold; min-height: 24px;"></p>
+            </div>
+        </section>
+              
+        <!-- KẾT BÀI: VIDEO & BIỂU MẪU ĐĂNG KÝ -->
+        <section id="dang-ky">
+            <h2>5. Kết bài: Video hướng dẫn &amp; biểu mẫu đăng ký</h2>
+            <p>
+                Phần kết bài cung cấp video tham khảo và biểu mẫu để học sinh hoặc phụ huynh đăng ký nhận phiếu luyện viết chữ.
+            </p>
+
+            <h3>Video tham khảo luyện viết chữ Tiếng Việt </h3>
+            <iframe src="https://youtu.be/NIuHBaaMeFc?si=UVETfGgYytuf8BvR"
+                    title="Video hướng dẫn luyện viết chữ Tiếng Việt"
+                    allowfullscreen></iframe>
+            <p><small><em>Chú thích: Khi có kết nối mạng, có thể cập nhật đường dẫn <code>src</code> của thẻ <code>&lt;iframe&gt;</code> theo video bài giảng mong muốn.</em></small></p>
+
+            <hr style="border: 1px dashed #ffc2d9; margin: 20px 0;">
+
+            <h3>Biểu mẫu đăng ký phiếu luyện viết </h3>
+            <form onsubmit="xuLyDangKy(event)">
+                <fieldset>
+                    <legend>Thông tin đăng ký</legend>
+
+                    <label for="tenBe">Họ và tên của bé:</label><br>
+                    <input type="text" id="tenBe" name="tenBe" placeholder="Nhập họ và tên của bé" required><br>
+
+                    <label for="nhomTuoi">Lớp / Nhóm học:</label><br>
+                    <select id="nhomTuoi" name="nhomTuoi">
+                     
+                        <option value="Lớp 1">Lớp 1</option>
+                        <option value="Lớp 2">Lớp 2</option>
+                    </select><br>
+
+                    <label for="emailPhuHuynh">Email liên hệ:</label><br>
+                    <input type="email" id="emailPhuHuynh" name="emailPhuHuynh" placeholder="phuhuynh@gmail.com" required><br>
+
+                    <button type="submit" class="btn-pink">Gửi đăng ký</button>
+                </fieldset>
+            </form>
+            <p id="formResult" style="color: #b5175d; font-weight: bold; margin-top: 10px;"></p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Sản phẩm Thiết kế Web: Bé Luyện Viết Chữ &amp; Ghép Âm Tiếng Việt</p>
+        <p><a href="#top">Lên đầu trang</a> | <a href="#luyen-viet">Tới bảng luyện viết</a></p>
+    </footer>
+
+    <script>
+        function playChime() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                const audioCtx = new AudioCtx();
+                [523.25, 659.25, 783.99].forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = "sine";
+                    osc.frequency.value = freq;
+                    const t0 = audioCtx.currentTime + idx * 0.1;
+                    gain.gain.setValueAtTime(0.14, t0);
+                    gain.gain.exponentialRampToValueAtTime(0.001, t0 + 0.22);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(t0);
+                    osc.stop(t0 + 0.23);
+                });
+            } catch (e) {}
+        }
+
+        const ALPHABET = [
+            { char: "A a", guide: "Chữ A hoa: nét xiên trái, nét xiên phải, nét ngang giữa. Chữ a thường: nét cong kín và nét móc phải." },
+            { char: "Ă ă", guide: "Viết giống chữ A/a rồi thêm dấu á (nét cong nhỏ úp ngược) ở trên đầu." },
+            { char: "Â â", guide: "Viết giống chữ A/a rồi thêm dấu mũ (hai nét xiên chụm tạo nón) ở trên đầu." },
+            { char: "B b", guide: "Chữ B hoa: nét sổ thẳng và hai nét cong phải. Chữ b thường: nét sổ thẳng cao và nét cong kín dưới." },
+            { char: "C c", guide: "Viết nét cong hở phải từ trên xuống dưới, uốn cong ở đầu và cuối nét." },
+            { char: "D d", guide: "Viết nét cong kín rồi nối liền nét móc ngược phải ở bên phải." },
+            { char: "Đ đ", guide: "Viết chữ D/đ trước, sau đó thêm nét gạch ngang ngắn qua thân chữ." },
+            { char: "E e", guide: "Viết nét ngang ngắn, nối liền nét cong hở phải vòng lên trên và uốn xuống dưới." },
+            { char: "Ê ê", guide: "Viết chữ E/e rồi thêm dấu mũ (hai nét xiên chụm) ở trên đầu." },
+            { char: "G g", guide: "Viết nét cong kín, tiếp đó viết nét khuyết dưới kéo thẳng xuống rồi móc nhẹ lên." },
+            { char: "H h", guide: "Viết nét sổ thẳng, nét móc xuôi phải và nét móc hai đầu." },
+            { char: "I i", guide: "Viết nét thẳng đứng ngắn (thêm dấu chấm ở trên với chữ i thường)." },
+            { char: "K k", guide: "Viết nét sổ thẳng, sau đó viết nét xiên vào giữa và nét xiên ra dưới." },
+            { char: "L l", guide: "Viết nét thẳng đứng cao từ trên xuống dưới, chân uốn nhẹ sang phải." },
+            { char: "M m", guide: "Viết nét móc xuôi trái, nét móc xuôi phải và nét móc hai đầu." },
+            { char: "N n", guide: "Viết nét móc xuôi và nét móc hai đầu." },
+            { char: "O o", guide: "Viết một nét cong kín tròn đều từ trên xuống dưới, vòng qua trái và khép lại." },
+            { char: "Ô ô", guide: "Viết chữ O/o rồi thêm dấu mũ (hai nét xiên nhỏ tạo hình tam giác) ở trên." },
+            { char: "Ơ ơ", guide: "Viết chữ O/o rồi thêm dấu móc nhỏ ở phía trên bên phải." },
+            { char: "P p", guide: "Viết nét thẳng đứng rồi viết nét cong tròn ở phía trên bên phải." },
+            { char: "Q q", guide: "Viết nét cong kín giống chữ o, sau đó viết nét sổ thẳng ở dưới." },
+            { char: "R r", guide: "Viết nét sổ thẳng, phần trên uốn cong móc sang phải." },
+            { char: "S s", guide: "Viết nét cong trên nối liền nét cong dưới uốn lượn mềm mại." },
+            { char: "T t", guide: "Viết nét ngang ở trên và nét sổ thẳng từ giữa nét ngang kéo xuống." },
+            { char: "U u", guide: "Viết nét móc hai đầu và nét sổ thẳng (hoặc nét móc ngược phải)." },
+            { char: "Ư ư", guide: "Viết giống chữ U/u rồi thêm dấu móc nhỏ ở phía trên bên phải." },
+            { char: "V v", guide: "Viết nét xiên trái xuống dưới rồi viết nét xiên phải lên trên tạo góc nhọn." },
+            { char: "X x", guide: "Viết hai nét xiên giao nhau chéo ở chính giữa." },
+            { char: "Y y", guide: "Viết nét xiên/móc trên nối liền nét khuyết dưới kéo dài xuống dưới." }
+        ];
+
+        let currentTraceText = ALPHABET[0].char;
+        let showGuideLetter = true;
+        let hasDrawnStroke = false;
+        let isDrawing = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        const canvas = document.getElementById("traceCanvas");
+        const ctx = canvas.getContext("2d");
+        const writeBadge = document.getElementById("writeResultBadge");
+
+        function hideWriteBadge() {
+            writeBadge.classList.remove("show");
+        }
+
+        function drawGuideTemplate() {
+            if (!showGuideLetter) return;
+            ctx.save();
+            ctx.font = "bold 108px 'Trebuchet MS', Arial, sans-serif";
+            ctx.fillStyle = "rgba(255, 77, 141, 0.15)";
+            ctx.textAlign = "center";
+            ctx.textBaseline = "middle";
+            ctx.fillText(currentTraceText, canvas.width / 2, canvas.height / 2 + 6);
+            ctx.restore();
+        }
+
+        function resetCanvas() {
+            hasDrawnStroke = false;
+            hideWriteBadge();
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            drawGuideTemplate();
+        }
+
+        function checkWrittenStroke() {
+            if (hasDrawnStroke) {
+                writeBadge.textContent = `✓ Đúng rồi! Bé viết chữ "${currentTraceText}" rất tốt!`;
+                writeBadge.classList.add("show");
+                playChime();
+            } else {
+                hideWriteBadge();
+                alert("Bé hãy viết chữ lên khung trước rồi bấm Kiểm tra chữ viết nhé!");
+            }
+        }
+
+        function getCanvasPos(evt) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = evt.touches ? evt.touches[0].clientX : evt.clientX;
+            const clientY = evt.touches ? evt.touches[0].clientY : evt.clientY;
+            return {
+                x: (clientX - rect.left) * (canvas.width / rect.width),
+                y: (clientY - rect.top) * (canvas.height / rect.height)
+            };
+        }
+
+        function startDraw(evt) {
+            evt.preventDefault();
+            const pos = getCanvasPos(evt);
+            isDrawing = true;
+            hasDrawnStroke = true;
+            hideWriteBadge();
+            lastX = pos.x;
+            lastY = pos.y;
+        }
+
+        function moveDraw(evt) {
+            if (!isDrawing) return;
+            evt.preventDefault();
+            const pos = getCanvasPos(evt);
+            ctx.save();
+            ctx.strokeStyle = "#b5175d";
+            ctx.lineWidth = 7;
+            ctx.lineCap = "round";
+            ctx.lineJoin = "round";
+            ctx.beginPath();
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+            ctx.restore();
+            lastX = pos.x;
+            lastY = pos.y;
+        }
+
+        function endDraw() {
+            isDrawing = false;
+        }
+
+        function setupTracingCanvas() {
+            canvas.addEventListener("mousedown", startDraw);
+            canvas.addEventListener("mousemove", moveDraw);
+            window.addEventListener("mouseup", endDraw);
+
+            canvas.addEventListener("touchstart", startDraw, { passive: false });
+            canvas.addEventListener("touchmove", moveDraw, { passive: false });
+            window.addEventListener("touchend", endDraw);
+
+            document.getElementById("btnCheckWrite").onclick = checkWrittenStroke;
+            document.getElementById("btnClearCanvas").onclick = resetCanvas;
+            document.getElementById("btnToggleGuide").onclick = () => {
+                showGuideLetter = !showGuideLetter;
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                drawGuideTemplate();
+            };
+
+            resetCanvas();
+        }
+
+        function chonChuDeViet(text, guideText) {
+            currentTraceText = text;
+            document.getElementById("traceTargetLabel").textContent = "Đang luyện viết: " + text;
+            document.getElementById("strokeGuideText").innerHTML = guideText ||
+                `Bé hãy nhìn chữ mẫu <strong>${text}</strong> và tập tô lại từng nét.`;
+            resetCanvas();
+            document.getElementById("luyen-viet").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+
+        function renderAlphabet() {
+            const grid = document.getElementById("alphabetGrid");
+            grid.innerHTML = "";
+            ALPHABET.forEach((item) => {
+                const card = document.createElement("button");
+                card.type = "button";
+                card.className = "letter-card";
+                card.innerHTML = `<span class="letter-big">${item.char}</span><span class="letter-sub">Viết chữ</span>`;
+                card.onclick = () => chonChuDeViet(item.char, item.guide);
+                grid.appendChild(card);
+            });
+        }
+
+        const ONSETS = ["", "b", "c", "ch", "d", "đ", "g", "h", "k", "l", "m", "n", "ph", "s", "t", "th", "tr", "v", "x"];
+        const RIMES = ["a", "an", "ang", "ao", "at", "e", "em", "en", "i", "im", "in", "o", "oc", "oi", "om", "on", "ong", "u", "un", "ư", "ưa"];
+        const TONES = [
+            { id: "ngang", label: "Ngang (không dấu)", name: "thanh ngang" },
+            { id: "sac", label: "Sắc (´)", name: "thanh sắc" },
+            { id: "huyen", label: "Huyền (`)", name: "thanh huyền" },
+            { id: "hoi", label: "Hỏi (̉)", name: "thanh hỏi" },
+            { id: "nga", label: "Ngã (˜)", name: "thanh ngã" },
+            { id: "nang", label: "Nặng (.)", name: "thanh nặng" }
+        ];
+
+        const TONE_MAP = {
+            ngang: { a: "a", ă: "ă", â: "â", e: "e", ê: "ê", i: "i", o: "o", ô: "ô", ơ: "ơ", u: "u", ư: "ư", y: "y" },
+            sac:   { a: "á", ă: "ắ", â: "ấ", e: "é", ê: "ế", i: "í", o: "ó", ô: "ố", ơ: "ớ", u: "ú", ư: "ứ", y: "ý" },
+            huyen: { a: "à", ă: "ằ", â: "ầ", e: "è", ê: "ề", i: "ì", o: "ò", ô: "ồ", ơ: "ờ", u: "ù", ư: "ừ", y: "ỳ" },
+            hoi:   { a: "ả", ă: "ẳ", â: "ẩ", e: "ẻ", ê: "ể", i: "ỉ", o: "ỏ", ô: "ổ", ơ: "ở", u: "ủ", ư: "ử", y: "ỷ" },
+            nga:   { a: "ã", ă: "ẵ", â: "ẫ", e: "ẽ", ê: "ễ", i: "ĩ", o: "õ", ô: "ỗ", ơ: "ỡ", u: "ũ", ư: "ữ", y: "ỹ" },
+            nang:  { a: "ạ", ă: "ặ", â: "ậ", e: "ẹ", ê: "ệ", i: "ị", o: "ọ", ô: "ộ", ơ: "ợ", u: "ụ", ư: "ự", y: "ỵ" }
+        };
+
+        const VOWELS = new Set(["a", "ă", "â", "e", "ê", "i", "o", "ô", "ơ", "u", "ư", "y"]);
+
+        let selectedOnset = "b";
+        let selectedRime = "an";
+        let selectedTone = "sac";
+
+        function applyToneToRime(rime, toneId) {
+            if (toneId === "ngang") return rime;
+            const chars = rime.split("");
+            const map = TONE_MAP[toneId];
+            let targetIndex = -1;
+            const specialOrder = ["â", "ă", "ê", "ô", "ơ", "ư"];
+            for (let i = 0; i < chars.length; i++) {
+                if (specialOrder.includes(chars[i])) {
+                    targetIndex = i;
+                    break;
+                }
+            }
+            if (targetIndex === -1) {
+                for (let i = 0; i < chars.length; i++) {
+                    if (VOWELS.has(chars[i])) {
+                        targetIndex = i;
+                        break;
+                    }
+                }
+            }
+            if (targetIndex !== -1 && map[chars[targetIndex]]) {
+                chars[targetIndex] = map[chars[targetIndex]];
+            }
+            return chars.join("");
+        }
+
+        function getComposedSyllable() {
+            return selectedOnset + applyToneToRime(selectedRime, selectedTone);
+        }
+
+        function updateSyllableBuilder() {
+            const toneObj = TONES.find((t) => t.id === selectedTone) || TONES[0];
+            const onsetText = selectedOnset === "" ? "(không âm đầu)" : `"${selectedOnset}"`;
+            document.getElementById("formulaDisplay").textContent =
+                `Công thức: ${onsetText} + "${selectedRime}" + ${toneObj.name}`;
+            document.getElementById("syllableDisplay").textContent = getComposedSyllable();
+
+            document.querySelectorAll("#onsetGroup .chip-btn").forEach((btn) => {
+                btn.classList.toggle("active", btn.dataset.val === selectedOnset);
+            });
+            document.querySelectorAll("#rimeGroup .chip-btn").forEach((btn) => {
+                btn.classList.toggle("active", btn.dataset.val === selectedRime);
+            });
+            document.querySelectorAll("#toneGroup .chip-btn").forEach((btn) => {
+                btn.classList.toggle("active", btn.dataset.val === selectedTone);
+            });
+        }
+
+        function renderBuilderChips() {
+            const onsetBox = document.getElementById("onsetGroup");
+            const rimeBox = document.getElementById("rimeGroup");
+            const toneBox = document.getElementById("toneGroup");
+
+            onsetBox.innerHTML = "";
+            rimeBox.innerHTML = "";
+            toneBox.innerHTML = "";
+
+            ONSETS.forEach((o) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "chip-btn";
+                btn.dataset.val = o;
+                btn.textContent = o === "" ? "(trống)" : o;
+                btn.onclick = () => {
+                    selectedOnset = o;
+                    updateSyllableBuilder();
+                };
+                onsetBox.appendChild(btn);
+            });
+
+            RIMES.forEach((r) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "chip-btn";
+                btn.dataset.val = r;
+                btn.textContent = r;
+                btn.onclick = () => {
+                    selectedRime = r;
+                    updateSyllableBuilder();
+                };
+                rimeBox.appendChild(btn);
+            });
+
+            TONES.forEach((t) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "chip-btn";
+                btn.dataset.val = t.id;
+                btn.textContent = t.label;
+                btn.onclick = () => {
+                    selectedTone = t.id;
+                    updateSyllableBuilder();
+                };
+                toneBox.appendChild(btn);
+            });
+
+            updateSyllableBuilder();
+        }
+
+        function randomGhepAm() {
+            selectedOnset = ONSETS[Math.floor(Math.random() * ONSETS.length)];
+            selectedRime = RIMES[Math.floor(Math.random() * RIMES.length)];
+            selectedTone = TONES[Math.floor(Math.random() * TONES.length)].id;
+            updateSyllableBuilder();
+        }
+
+        function guiChuLenBangViet() {
+            const syl = getComposedSyllable();
+            const toneObj = TONES.find((t) => t.id === selectedTone) || TONES[0];
+            chonChuDeViet(
+                syl,
+                `Chữ ghép <strong>${syl}</strong> (tạo từ phụ âm "${selectedOnset || "không"}", vần "${selectedRime}", ${toneObj.name}). Bé hãy viết chữ này lên khung.`
+            );
+        }
+
+        const GAME_QUESTIONS = [
+            {
+                prompt: "Chữ nào dưới đây có dấu sắc (´)?",
+                choices: ["bà", "bá", "bả", "bạ"],
+                answer: "bá"
+            },
+            {
+                prompt: "Ghép âm 'm' + 'e' + thanh nặng (.) được chữ nào?",
+                choices: ["mẹ", "mẻ", "mẽ", "mè"],
+                answer: "mẹ"
+            },
+            {
+                prompt: "Chữ nào dưới đây có dấu hỏi (̉)?",
+                choices: ["cá", "cà", "cả", "cạ"],
+                answer: "cả"
+            },
+            {
+                prompt: "Ghép âm 'b' + 'a' + thanh huyền (`) được chữ nào?",
+                choices: ["ba", "bà", "bá", "bã"],
+                answer: "bà"
+            },
+            {
+                prompt: "Chữ nào dưới đây có dấu ngã (˜)?",
+                choices: ["mẽ", "mẹ", "mè", "mé"],
+                answer: "mẽ"
+            }
+        ];
+
+        let score = 0;
+        let currentQuestion = null;
+
+        function taoCauHoiMoi() {
+            currentQuestion = GAME_QUESTIONS[Math.floor(Math.random() * GAME_QUESTIONS.length)];
+            document.getElementById("gamePrompt").textContent = currentQuestion.prompt;
+            document.getElementById("gameFeedback").textContent = "";
+            const choicesBox = document.getElementById("gameChoices");
+            choicesBox.innerHTML = "";
+
+            currentQuestion.choices.forEach((choice) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "choice-card";
+                btn.textContent = choice;
+                btn.onclick = () => {
+                    const fb = document.getElementById("gameFeedback");
+                    if (choice === currentQuestion.answer) {
+                        score += 1;
+                        document.getElementById("scoreDisplay").textContent = `Điểm của bé: ${score} sao`;
+                        fb.style.color = "#0b875b";
+                        fb.textContent = `Đúng rồi! Chữ "${choice}" là đáp án chính xác.`;
+                    } else {
+                        fb.style.color = "#b5175d";
+                        fb.textContent = `Chưa đúng, bé thử chọn lại chữ khác nhé!`;
+                    }
+                };
+                choicesBox.appendChild(btn);
+            });
+        }
+
+        function xuLyDangKy(event) {
+            event.preventDefault();
+            const ten = document.getElementById("tenBe").value.trim();
+            const lop = document.getElementById("nhomTuoi").value;
+            const email = document.getElementById("emailPhuHuynh").value.trim();
+            document.getElementById("formResult").textContent =
+                `Đã ghi nhận đăng ký cho bé "${ten}" (${lop}) qua email "${email}".`;
+        }
+
+        renderAlphabet();
+        setupTracingCanvas();
+        renderBuilderChips();
+        taoCauHoiMoi();
+    </script>
+</body>
+</html>
